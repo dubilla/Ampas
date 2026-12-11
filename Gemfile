@@ -38,7 +38,9 @@ gem 'pundit'
 group :development, :test do
   # Call 'byebug' anywhere in the code to stop execution and get a debugger console
   gem 'byebug'
-  gem 'capybara', '~> 3.40'
+  # 3.40.0 can't reset sessions on Chrome 158+, which rejects the '*' origin:
+  # https://github.com/teamcapybara/capybara/issues/2865
+  gem 'capybara', github: 'teamcapybara/capybara', ref: '0a1a87bbcee0b1380e3aa547cabc062e35946fdb'
   gem 'factory_bot_rails', '~> 6.4'
   gem 'rspec-rails', '~> 8.1.0'
   gem 'selenium-webdriver', '~> 4.52'
